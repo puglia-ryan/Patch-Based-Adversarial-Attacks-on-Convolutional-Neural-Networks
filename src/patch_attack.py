@@ -32,4 +32,10 @@ def patch_attack(model, images, labels, epsilon, patch_size=(10, 10)):
     adversarial_images = images.clone().detach()
 
     batch_size, _, img_h, img_w = images.shape
+    patch_h, patch_w = patch_size
+
+    for i in range(batch_size):
+        #patch's top left corner is randomly selected for now
+        x = np.random.randint(0, img_w - patch_w)
+        y = np.random.randint(0, img_h - patch_h)
 
