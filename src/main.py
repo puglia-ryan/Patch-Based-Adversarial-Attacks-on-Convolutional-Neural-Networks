@@ -26,8 +26,8 @@ if __name__ == "__main__":
         train_model(model, train_loader, device, num_epochs=5, model_path=model_path)
         model = load_model(model, model_path, device)
 
-    epsilon = 0.5
-    patch_size = (10, 10)
+    epsilon = 0.2
+    patch_size = (15, 15)
     # Evaluate the model
     evaluate_model(model, test_loader, device, epsilon, patch_size)
 
