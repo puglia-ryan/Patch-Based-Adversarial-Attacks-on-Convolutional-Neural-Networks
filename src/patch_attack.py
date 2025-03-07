@@ -14,4 +14,11 @@ def patch_attack(model, images, labels, epsilon, patch_size=(10, 10)):
     """
     model.eval()
 
+    images = images.clone().detach().to(torch.float32)
+    images.require_grad = True
+
+    #forward pass of the model
+    outputs = model(images)
+    loss = nn.CrossEntropyLoss()(outputs, labels)
+
 
