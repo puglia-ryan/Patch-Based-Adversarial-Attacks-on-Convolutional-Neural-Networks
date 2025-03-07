@@ -1,0 +1,6 @@
+# Ignore the MNISt dataset files
+*.ubyte
+*.gz
+
+#Ignore data caches from Pytorch
+data/
