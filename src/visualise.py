@@ -1,6 +1,7 @@
 import torch
 import matplotlib.pyplot as plt
 from patch_attack import patch_attack
+import random
 
 def display_clean_and_adv(model, images, labels, epsilon, patch_size, device):
     "Displays a clean and adversarial version of the same image"
@@ -10,8 +11,11 @@ def display_clean_and_adv(model, images, labels, epsilon, patch_size, device):
 
     adversarial_images = patch_attack(model, images, labels, epsilon, patch_size, device)
 
-    clean_image = images[0].detach().cpu()
-    adv_image = adversarial_images[0].detach().cpu()
+    #A random index is chosen for the image to be displayed
+    idx = random.randint(0, images.size(0) - 1)
+
+    clean_image = images[idx].detach().cpu()
+    adv_image = adversarial_images[idx].detach().cpu()
 
     #Unnormalise the images
     clean_image = clean_image * 0.5 + 0.5
