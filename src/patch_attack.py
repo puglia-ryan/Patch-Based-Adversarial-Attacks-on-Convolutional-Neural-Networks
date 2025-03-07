@@ -39,3 +39,9 @@ def patch_attack(model, images, labels, epsilon, patch_size=(10, 10)):
         x = np.random.randint(0, img_w - patch_w)
         y = np.random.randint(0, img_h - patch_h)
 
+        #The perturbation is applied in the selected patch
+        adversarial_images[i, :, y:y+patch_h, x:x+patch_w] += epsilon * sign_gradient[i, :, y:y+patch_h, x:x+patch_w]
+    
+    adversarial_images = torch.clamp(adversarial_images, -1, 1)
+
+    return adversarial_images
