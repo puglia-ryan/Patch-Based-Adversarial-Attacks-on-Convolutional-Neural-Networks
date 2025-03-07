@@ -5,3 +5,4 @@
 #Ignore data caches from Pytorch
 data/
 models/
+src/__pycache__
