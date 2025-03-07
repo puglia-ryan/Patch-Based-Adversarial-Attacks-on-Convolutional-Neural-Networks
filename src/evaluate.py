@@ -16,14 +16,17 @@ def evaluate_model(model, test_loader, device):
             #predictions on the unaltered images
             outputs_clean = model(images)
             _, predicted_clean = torch.max(outputs_clean, 1)
-            total += labels.size(0)
             correct_clean += (predicted_clean == labels).sum().item()
 
             #Generate the adversarial images
             adversarial_images = patch_attack(model, images, labels, 0.2, (7, 7))
 
             #predictions on the adversarial images
-            
+            outputs_adv = model(adversarial_images)
+            _, predicted_adv = torch.max(outputs_adv, 1)
+            correct_adv += (predicted_adv == labels).sum().item()
+
+            total += labels.size(0)
 
             for i in range(len(labels)):
                 label = labels[i].item()
