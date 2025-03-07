@@ -14,7 +14,7 @@ def get_model(device):
 def load_model(model, model_path="models/mnist_resnet18.pth", device="cpu"):
     """Load the trained model weights if available."""
     if os.path.exists(model_path):
-        model.load_state_dict(torch.load(model_path, map_location=device))
+        model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
         print(f"Loaded model from {model_path}")
     else:
         print(f"Model file not found: {model_path}")
