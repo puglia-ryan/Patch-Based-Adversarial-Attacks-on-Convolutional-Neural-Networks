@@ -55,6 +55,26 @@ def train_model():
     torch.save(model.state_dict(), "models/mnist_resnet18.pth")
     print("Model saved as models/mnist_resnet18.pth")
 
+def evaluate_model():
+    correct = 0
+    total = 0
+    class_correct = [0] * 10
+    class_total = [0] * 10
+
+    with torch.no_grad():
+        for images, labels in test_loader:
+            images, labels = images.to(device), labels.to(device)
+            outputs = model(images)
+            # Get the class with the highest probability
+            _, predicted = torch.max(outputs, 1)
+            total += labels.size(0)
+            correct += (predicted == labels).sum().item()
+
+        accuracy = 100 * correct / total
+        print(f"Accuracy on test dataset: {accuracy:.2f}%")
+
+
+
 if __name__ == "__main__":
     model_path = "models/mnist_resnet18.pth"
     if os.path.exists(model_path):
@@ -63,3 +83,4 @@ if __name__ == "__main__":
         train_model()
         model.load_state_dict(torch.load(model_path, map_location=device))
     model.eval()
+    evaluate_model()
