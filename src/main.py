@@ -70,9 +70,19 @@ def evaluate_model():
             total += labels.size(0)
             correct += (predicted == labels).sum().item()
 
+            for i in range(len(labels)):
+                label = labels[i].item()
+                class_correct[label] += (predicted[i] == label).item()
+                class_total[label] += 1
+
         accuracy = 100 * correct / total
+
         print(f"Accuracy on test dataset: {accuracy:.2f}%")
 
+        #Accuracies for each class (digits in mnist)
+        for i in range(10):
+            if class_total[i] > 0:
+                print(f"Class {i}: {100 * class_correct[i] / class_total[i]: .2f}%")
 
 
 if __name__ == "__main__":
