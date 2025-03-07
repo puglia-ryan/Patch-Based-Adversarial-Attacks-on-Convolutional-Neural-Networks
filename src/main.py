@@ -33,4 +33,4 @@ if __name__ == "__main__":
 
      # Visualize an example (using the first batch from the test loader)
     images, labels = next(iter(test_loader))
-    display_clean_and_adv(model, images, labels, epsilon=0.2, patch_size=(7, 7), device=device)
+    display_clean_and_adv(model, images, labels, epsilon, patch_size, device=device)
