@@ -4,6 +4,7 @@ import torchvision.transforms as transforms
 import torchvision.models as models
 import torch.nn as nn
 import torch.optim as optim
+import os
 
 #transforms for preprocessing (normalisation)
 transform = transforms.Compose([transforms.ToTensor(), transforms.Normalize((0.5), (0.5))])
@@ -17,7 +18,7 @@ train_loader = torch.utils.data.DataLoader(train_dataset, batch_size=64, shuffle
 test_loader = torch.utils.data.DataLoader(test_dataset, batch_size=64, shuffle=True)
 
 #Import a pretrained model
-model = models.resnet18(pretrained=True)
+model = models.resnet18()
 #Input is changed to 1 channel (greyscalecle)
 model.conv1 = nn.Conv2d(1, 64, kernel_size=3, stride=1, padding=1, bias=False)
 model.fc = nn.Linear(model.fc.in_features, 10)  
@@ -55,4 +56,10 @@ def train_model():
     print("Model saved as models/mnist_resnet18.pth")
 
 if __name__ == "__main__":
-    train_model()
+    model_path = "models/mnist_resnet18.pth"
+    if os.path.exists(model_path):
+        model.load_state_dict(torch.load(model_path, map_location=device))
+    else:
+        train_model()
+        model.load_state_dict(torch.load(model_path, map_location=device))
+    model.eval()
