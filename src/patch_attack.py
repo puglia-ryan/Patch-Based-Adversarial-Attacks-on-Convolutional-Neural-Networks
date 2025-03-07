@@ -21,4 +21,15 @@ def patch_attack(model, images, labels, epsilon, patch_size=(10, 10)):
     outputs = model(images)
     loss = nn.CrossEntropyLoss()(outputs, labels)
 
+    #gradient of loss
+    model.zero_grad()
+    loss.backward()
+
+    #gradient sign
+    sign_gradient = images.grad_sign()
+
+    #the adversarial images are then created
+    adversarial_images = images.clone().detach()
+
+    batch_size, _, img_h, img_w = images.shape
 
