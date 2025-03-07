@@ -4,3 +4,4 @@
 
 #Ignore data caches from Pytorch
 data/
+models/
