@@ -3,9 +3,10 @@ import torchvision
 import torchvision.transforms as transforms
 import torchvision.models as models
 import torch.nn as nn
+import torch.optim as optim
 
 #transforms for preprocessing (normalisation)
-transform = transforms.Compose([transforms.ToTensor(), transforms.Normalize((0.5), (0-5))])
+transform = transforms.Compose([transforms.ToTensor(), transforms.Normalize((0.5), (0.5))])
 
 #Download MNIST dataset
 train_dataset = torchvision.datasets.MNIST(root="data", train=True, download=True, transform=transform)
@@ -20,3 +21,38 @@ model = models.resnet18(pretrained=True)
 #Input is changed to 1 channel (greyscalecle)
 model.conv1 = nn.Conv2d(1, 64, kernel_size=3, stride=1, padding=1, bias=False)
 model.fc = nn.Linear(model.fc.in_features, 10)  
+
+# Move model to GPU if available
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+model.to(device)
+
+# Define loss function and optimizer
+criterion = nn.CrossEntropyLoss()
+optimizer = optim.Adam(model.parameters(), lr=0.001)
+
+def train_model():
+        # Train the model
+    num_epochs = 5
+    print("Training begin:")
+    for epoch in range(num_epochs):
+        model.train()
+        running_loss = 0.0
+        for images, labels in train_loader:
+            images, labels = images.to(device), labels.to(device)
+
+            optimizer.zero_grad()
+            outputs = model(images)
+            loss = criterion(outputs, labels)
+            loss.backward()
+            optimizer.step()
+
+            running_loss += loss.item()
+
+        print(f"Epoch {epoch+1}/{num_epochs}, Loss: {running_loss/len(train_loader):.4f}")
+
+    print("Training end")
+    torch.save(model.state_dict(), "models/mnist_resnet18.pth")
+    print("Model saved as models/mnist_resnet18.pth")
+
+if __name__ == "__main__":
+    train_model()
