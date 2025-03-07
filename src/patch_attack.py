@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 import numpy as np
 
-def patch_attack(model, images, labels, epsilon, patch_size=(10, 10)):
+def patch_attack(model, images, labels, epsilon, patch_size=(10, 10), device=None):
     """Generates adversarial images by applying an attack to a small patch of an image
     
     Parameters:
@@ -14,8 +14,11 @@ def patch_attack(model, images, labels, epsilon, patch_size=(10, 10)):
     """
     model.eval()
 
-    images = images.clone().detach().to(torch.float32)
-    images.require_grad = True
+    if device is None:
+        device = next(model.parameters()).device
+
+    images = images.clone().detach().float().to(device)
+    images.requires_grad = True
 
     #forward pass of the model
     outputs = model(images)
@@ -26,7 +29,7 @@ def patch_attack(model, images, labels, epsilon, patch_size=(10, 10)):
     loss.backward()
 
     #gradient sign
-    sign_gradient = images.grad_sign()
+    sign_gradient = images.grad.sign()
 
     #the adversarial images are then created
     adversarial_images = images.clone().detach()
