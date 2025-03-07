@@ -1,4 +1,4 @@
-name: env
+name: bsp6_v1
 channels:
   - defaults
   - conda-forge
