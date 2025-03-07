@@ -18,14 +18,6 @@ def evaluate_model(model, test_loader, device):
             _, predicted_clean = torch.max(outputs_clean, 1)
             correct_clean += (predicted_clean == labels).sum().item()
 
-            #Generate the adversarial images
-            adversarial_images = patch_attack(model, images, labels, 0.2, (7, 7))
-
-            #predictions on the adversarial images
-            outputs_adv = model(adversarial_images)
-            _, predicted_adv = torch.max(outputs_adv, 1)
-            correct_adv += (predicted_adv == labels).sum().item()
-
             total += labels.size(0)
 
             for i in range(len(labels)):
@@ -36,6 +28,18 @@ def evaluate_model(model, test_loader, device):
     accuracy_clean = 100 * correct_clean / total
     print(f"Accuracy on clean images: {accuracy_clean:.2f}%")
 
+    correct_adv = 0
+
+    for images, labels in test_loader:
+        images, labels, images.to(device), labels.to(device)
+        #Generate the adversarial images
+        adversarial_images = patch_attack(model, images, labels, 0.2, (7, 7))
+
+        #predictions on the adversarial images
+        outputs_adv = model(adversarial_images)
+        _, predicted_adv = torch.max(outputs_adv, 1)
+        correct_adv += (predicted_adv == labels).sum().item()
+        
     accuracy_adv = 100 * correct_adv / total
     print(f"Accuracy of adversarial images: {accuracy_adv:.24}%")
 
