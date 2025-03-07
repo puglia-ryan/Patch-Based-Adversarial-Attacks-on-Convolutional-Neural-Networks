@@ -33,8 +33,12 @@ def evaluate_model(model, test_loader, device):
                 class_correct[label] += (predicted_clean[i] == label).item()
                 class_total[label] += 1
 
-    accuracy = 100 * correct_clean / total
-    print(f"Accuracy on test dataset: {accuracy:.2f}%")
+    accuracy_clean = 100 * correct_clean / total
+    print(f"Accuracy on clean images: {accuracy_clean:.2f}%")
+
+    accuracy_adv = 100 * correct_adv / total
+    print(f"Accuracy of adversarial images: {accuracy_adv:.24}%")
+
 
     for i in range(10):
         if class_total[i] > 0:
