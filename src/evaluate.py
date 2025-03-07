@@ -1,7 +1,7 @@
 import torch
 from patch_attack import patch_attack
 
-def evaluate_model(model, test_loader, device):
+def evaluate_model(model, test_loader, device, epsilon, patch_size):
     """Evaluate the model on the test dataset."""
     model.eval()
     correct_clean = 0
@@ -33,7 +33,7 @@ def evaluate_model(model, test_loader, device):
     for images, labels in test_loader:
         images, labels = images.to(device), labels.to(device)
         #Generate the adversarial images
-        adversarial_images = patch_attack(model, images, labels, 0.8, (10, 10), device=device)
+        adversarial_images = patch_attack(model, images, labels, epsilon, patch_size, device=device)
 
         #predictions on the adversarial images
         outputs_adv = model(adversarial_images)
