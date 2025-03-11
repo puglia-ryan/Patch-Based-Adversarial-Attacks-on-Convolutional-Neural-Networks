@@ -15,7 +15,8 @@ This project is part of my Bachelor Semester Project for Semester 6 of the BiCS 
 ## How to Run
 
     1. Setup Environment:
-        Create a Conda environment using the bsp6_v1.yml file
+        Create a Conda environment using the bsp6_v1.yml file using the following command:
+        conda env create -f bsp6_v1.yml
 
     2. Training the Model:
         Run python src/main.py.
